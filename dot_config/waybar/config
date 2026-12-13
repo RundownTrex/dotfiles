@@ -1,207 +1,108 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 34,
-    // "width": 1280, 
-    "spacing": 4,
+    "height": 24,
+    "spacing": 0,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
     "modules-left": [
-        "hyprland/workspaces",
-        "pulseaudio"
+        "sway/workspaces",
+        "sway/mode"
     ],
     "modules-center": [
-        "custom/dunst_dnd",
+        "custom/dnd",
         "clock",
-        "custom/spotify"
+        "custom/media"
     ],
     "modules-right": [
+        "backlight",
+        "pulseaudio",
+        "cpu",
         "memory",
         "battery",
-        "bluetooth",
+        "custom/bluetooth_battery",
         "tray"
     ],
-    "hyprland/workspaces": {
-        "disable-scroll": true,
-        "on-click": "activate",
-        "format": "{name}",
-        "on-scroll-up": "hyprctl dispatch workspace m-1 > /dev/null",
-        "on-scroll-down": "hyprctl dispatch workspace m+1 > /dev/null",
-        "format-icons": {
-            "1": "",
-            "2": "",
-            "3": "",
-            "4": "",
-            "5": "",
-            "urgent": "",
-            "focused": "",
-            "default": ""
-        }
+    "sway/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": false,
+        "format": "{name}"
     },
-    "hyprland/window": {
-        "max-length": 50,
-        "separate-outputs": true
+    "sway/mode": {
+        "format": "{}"
     },
-    "mpd": {
-        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
-        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
-        "unknown-tag": "N/A",
-        "interval": 2,
-        "consume-icons": {
-            "on": " "
-        },
-        "random-icons": {
-            "off": "<span color=\"#f53c3c\"></span> ",
-            "on": " "
-        },
-        "repeat-icons": {
-            "on": " "
-        },
-        "single-icons": {
-            "on": "1 "
-        },
-        "state-icons": {
-            "paused": "",
-            "playing": ""
-        },
-        "tooltip-format": "MPD (connected)",
-        "tooltip-format-disconnected": "MPD (disconnected)"
-    },
-    "tray": {
-        "spacing": 5
+    "custom/dnd": {
+        "exec": "~/.config/waybar/scripts/dunst_dnd.sh",
+        "interval": "once",
+        "signal": 8,
+        "return-type": "json",
+        "on-click": "~/.config/waybar/scripts/dunst_dnd.sh --toggle && pkill -RTMIN+8 waybar",
+        "format": "{}"
     },
     "clock": {
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "interval": 1,
         "format": "{:%I:%M %p}",
-        "format-alt": "{:%d-%m-%Y}"
+        "format-alt": "{:%I:%M:%S %p, %a, %d-%m-%y}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "on-click-right": "~/.config/polybar/scripts/popup-calendar.sh --toggle-calendar"
+    },
+    "custom/media": {
+        "exec": "~/.config/waybar/scripts/media_display.sh",
+        "interval": 1,
+        "return-type": "json",
+        "format": "{}",
+        "on-click": "playerctl play-pause -p \"$(cat /tmp/waybar_music_active_player 2>/dev/null || echo spotify)\"",
+        "on-click-right": "playerctl next -p \"$(cat /tmp/waybar_music_active_player 2>/dev/null || echo spotify)\"",
+        "on-click-middle": "playerctl previous -p \"$(cat /tmp/waybar_music_active_player 2>/dev/null || echo spotify)\""
+    },
+    "backlight": {
+        "format": "<span color='#BF5A45'>󰌵</span> {percent}%",
+        "on-scroll-up": "~/.local/bin/changeBrightness.sh +5%",
+        "on-scroll-down": "~/.local/bin/changeBrightness.sh 5%-",
+        "tooltip": false
+    },
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "<span color='#BF5A45'>󰜟</span> {volume}%",
+        "format-bluetooth": "<span color='#BF5A45'>󰜟</span> {volume}%",
+        "format-bluetooth-muted": "<span color='#BF5A45'>󰓄</span>",
+        "format-muted": "<span color='#BF5A45'>󰓄</span>",
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "tooltip-format": "{desc} ({volume}%)"
     },
     "cpu": {
-        "format": "{usage}% ",
+        "interval": 2,
+        "format": "<span color='#BF5A45'></span>  {usage}%",
         "tooltip": false
     },
     "memory": {
-        "format": "{}% "
-    },
-    "temperature": {
-        // "thermal-zone": 2,
-        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
-        "critical-threshold": 80,
-        // "format-critical": "{temperatureC}°C {icon}",
-        "format": "{temperatureC}°C {icon}",
-        "format-icons": [
-            "",
-            "",
-            ""
-        ]
-    },
-    "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
-        ]
+        "interval": 2,
+        "format": "<span color='#BF5A45'></span>  {percentage}%",
+        "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
     },
     "battery": {
+        "bat": "BAT0",
+        "adapter": "ADP0",
+        "interval": 5,
         "states": {
-            // "good": 95,
             "warning": 30,
-            "critical": 15
+            "critical": 20
         },
-        "format": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": [
-            "",
-            "",
-            "",
-            "",
-            ""
-        ]
+        "format": "<span color='#BF5A45'>{icon}</span> {capacity}%",
+        "format-charging": "<span color='#BF5A45'>󰂄</span> {capacity}%",
+        "format-plugged": "<span color='#BF5A45'>󰂅</span> {capacity}%",
+        "format-full": "<span color='#BF5A45'>󰂅</span> {capacity}%",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
     },
-    "network": {
-        "interface": "wlan0", // (Optional) To force the use of this interface
-        "format-wifi": "{essid} ",
-        "format-ethernet": "{ipaddr}/{cidr} ",
-        "tooltip-format": "{ifname} via {gwaddr} ",
-        "format-linked": "{ifname} (No IP) ",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
-    },
-    "pulseaudio": {
-        // "scroll-step": 10, // %, can be a float
-        "format": "{volume}%{icon} {format_source}",
-        "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": " {icon} {format_source}",
-        "format-muted": " {format_source}",
-        "format-source": "{volume}% ",
-        "format-source-muted": "",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": [
-                "",
-                "",
-                ""
-            ]
-        },
-        "on-click": "pavucontrol"
-    },
-    "custom/notification": {
-        "tooltip": false,
-        "format": "{} {icon}",
-        "format-icons": {
-            "notification": "<span foreground='red'><sup></sup></span> ",
-            "none": "",
-            "dnd-notification": "<span foreground='red'><sup></sup></span> ",
-            "dnd-none": "",
-            "inhibited-notification": "<span foreground='red'><sup></sup></span> ",
-            "inhibited-none": "",
-            "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span> ",
-            "dnd-inhibited-none": ""
-        },
-        "return-type": "json",
-        "exec-if": "which swaync-client",
-        "exec": "swaync-client -swb",
-        "on-click": "sleep 0.1 && swaync-client -t -sw",
-        "on-click-right": "swaync-client -d -sw",
-        "escape": true
-    },
-    "bluetooth": {
-        "format": "",
-        "format-disabled": "", // an empty format will hide the module
-        "format-connected": " {device_battery_percentage}%",
-        "tooltip-format": "{controller_alias}\t{controller_address}",
-        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
-    },
-    "custom/dunst_dnd": {
-        "exec": "~/.config/waybar/scripts/dunst_dnd.py",
-        "interval": 2,
-        "on-click": "~/.config/waybar/scripts/dunst_dnd.py --toggle",
+    "custom/bluetooth_battery": {
+        "exec": "~/.config/waybar/scripts/bt_battery.sh",
+        "interval": 5,
         "return-type": "json",
         "format": "{}"
     },
-    "custom/spotify": {
-        "exec": "~/.config/waybar/scripts/spotify.sh",
-        "interval": 1,
-        "format": "{}",
-        "return-type": "json",
-        "on-click": "playerctl -p spotify play-pause",
-        "on-click-right": "playerctl -p spotify next",
-        "on-click-middle": "playerctl -p spotify previous"
+    "tray": {
+        "spacing": 4
     }
 }

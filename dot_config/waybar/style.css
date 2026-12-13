@@ -1,110 +1,132 @@
-@define-color base00 #181818;
-@define-color base01 #1B1A19;
-@define-color base02 #E0744C;
-@define-color base03 #585858;
-@define-color base04 #b8b8b8;
-@define-color base05 #d8d8d8;
-@define-color base06 #e8e8e8;
-@define-color base07 #f8f8f8;
-@define-color base08 #ab4642;
-@define-color base09 #dc9656;
-@define-color base0A #f7ca88;
-@define-color base0B #a1b56c;
-@define-color base0C #86c1b9;
-@define-color base0D #7cafc2;
-@define-color base0E #ba8baf;
-@define-color base0F #a16946;
+/* Polybar-matched Waybar theme
+ * primary:   #1B1D24
+ * secondary: #BF5A45
+ * foreground:#FFFFFF
+ * alert:     #A54242
+ * disabled:  #707880
+ */
 
 * {
-  transition: none;
-  box-shadow: none;
+    font-family: "DepartureMono Nerd Font", "Noto Sans CJK JP", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
 }
 
-#waybar {
-	font-family: 'Departure Mono Nerd Font', sans-serif;
-	font-size: 1em;
-	font-weight: 400;
-    background: rgba(43, 46, 55, 0.2);
-    border-radius: 10px;  
-
+window#waybar {
+    background-color: transparent;
+    color: #FFFFFF;
 }
 
+tooltip {
+    background-color: #1B1D24;
+    border: 1px solid #BF5A45;
+    border-radius: 6px;
+    color: #FFFFFF;
+}
+
+/* Left: workspaces + mode */
 #workspaces {
-  margin: 0 4px;
+    background-color: transparent;
 }
 
 #workspaces button {
-  margin: 4px 0;
-  padding: 0 4px;
-  color: @base05;
+    background-color: #1B1D24;
+    color: #FFFFFF;
+    min-width: 0;
+    min-height: 0;
+    padding: 2px 8px;
+    margin: 0px 0px;
+    border-bottom: 2px solid transparent;
+    border-radius: 3px;
 }
 
-#workspaces button.visible {
-}
-
-#workspaces button.active {
-  border-radius: 4px;
-  background-color: @base02;
+#workspaces button.focused {
+    background-color: #BF5A45;
+    color: #FFFFFF;
+    border-bottom: 2px solid #BF5A45;
 }
 
 #workspaces button.urgent {
-  color: rgba(238, 46, 36, 1);
+    background-color: #A54242;
+    color: #FFFFFF;
 }
 
 #workspaces button:hover {
-  color: @base02;
+    background-color: #373B41;
+    color: #FFFFFF;
 }
 
+#mode {
+    background-color: #BF5A45;
+    color: #FFFFFF;
+    padding: 0 10px;
+    margin-left: 4px;
+    border-radius: 12px;
+}
+
+/* Center & Right rounded pills (matches Polybar round-left / round-right) */
+.modules-center,
+.modules-right {
+    background-color: #1B1D24;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 0 10px;
+}
+
+#custom-dnd {
+    color: #BF5A45;
+    padding: 0 6px 0 2px;
+}
+
+#clock {
+    color: #FFFFFF;
+    padding: 0 6px;
+}
+
+#custom-media {
+    color: #FFFFFF;
+    padding: 0 4px 0 6px;
+}
+
+#custom-media.inactive {
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+#backlight,
+#pulseaudio,
+#cpu,
+#memory,
+#battery,
+#custom-bluetooth_battery {
+    color: #FFFFFF;
+    padding: 0 7px;
+}
+
+#custom-bluetooth_battery.empty {
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+#battery.critical:not(.charging) {
+    color: #A54242;
+}
 
 #tray {
-  margin: 4px 4px 4px 4px;
-  border-radius: 4px;
-  background-color: @base01;
+    padding: 0 2px 0 6px;
 }
 
-#tray * {
-  padding: 0 6px;
-  border-left: 1px solid @base03;
+#tray > .passive {
+    -gtk-icon-effect: dim;
 }
 
-#tray *:first-child {
-  border-left: none;
-}
-
-#mode, #battery, #cpu, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight, #custom-storage, #custom-updates, #custom-weather, #custom-mail, #clock, #temperature, #language, #bluetooth, #custom-dunst_dnd, #custom-spotify{
-  margin: 4px 2px;
-  padding: 0 11px 0px 5px;
-  background-color: @base01;
-  border-radius: 4px;
-  min-width: 20px;
-  color: @base05;
-}
-
-#pulseaudio.muted {
-  /*color: @base0F;*/
-}
-
-#pulseaudio.bluetooth {
-  color: @base05;
-}
-
-#clock, #custom-dunst_dnd {
-  padding: 0px 5px 0px 4px;
-  background-color: @base01;
-}
-
-#temperature.critical {
-  color: @base0F;
-}
-
-#window {
-  font-size: 0.9em;
-	font-weight: 400;
-	font-family: sans-serif;
-}
-
-#language {
-	font-size: 0.9em;
-	font-weight: 500;
-	letter-spacing: -1px;
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #A54242;
 }

@@ -1,0 +1,10 @@
+# External monitor connected: use ViewSonic and disable laptop display
+profile external {
+    output "ViewSonic Corporation VA2248 SERIES SDD122085832" mode 1920x1080@60Hz position 0,0
+    output eDP-1 disable
+}
+
+# No external monitor: use the laptop display
+profile laptop {
+    output eDP-1 enable
+}

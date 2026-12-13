@@ -1,0 +1,40 @@
+# Mako configuration matching Sway/Polybar/Waybar theme
+font=DepartureMono Nerd Font 9
+background-color=#1B1D24F0
+text-color=#FFFFFF
+border-color=#BF5A45
+border-size=1
+border-radius=10
+progress-color=over #BF5A4555
+
+width=290
+height=85
+padding=8,10
+margin=6
+outer-margin=6,10,0,0
+anchor=top-right
+
+max-icon-size=40
+icon-border-radius=6
+max-visible=5
+
+markup=1
+format=<b>%s</b>\n%b
+
+default-timeout=5000
+ignore-timeout=0
+
+[urgency=low]
+border-color=#707880
+default-timeout=4000
+
+[urgency=normal]
+border-color=#BF5A45
+default-timeout=5000
+
+[urgency=high]
+border-color=#A54242
+default-timeout=10000
+
+[mode=do-not-disturb]
+invisible=1

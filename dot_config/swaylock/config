@@ -1,0 +1,40 @@
+command=exec env MPV_HOME=/home/rundowntrex/.config/swaylock/mpv mpvpaper -o "no-audio loop panscan=1.0 hwdec=auto-safe" ALL /home/rundowntrex/Downloads/nails.mp4
+color=1B1D24
+font=DepartureMono Nerd Font
+font-size=16
+
+ignore-empty-password
+indicator-radius=68
+indicator-thickness=6
+indicator-idle-visible
+indicator-caps-lock
+show-failed-attempts
+
+# Optional grace period: allow unlocking by keypress within N seconds (mouse still ignored)
+# grace=2
+# pointer-hysteresis=inf
+
+inside-color=1B1D24B8
+inside-clear-color=1B1D24D9
+inside-caps-lock-color=1B1D24D9
+inside-ver-color=1B1D24D9
+inside-wrong-color=2A1618D9
+
+ring-color=BF5A45FF
+ring-clear-color=E0744CFF
+ring-caps-lock-color=D08770FF
+ring-ver-color=E0744CFF
+ring-wrong-color=A54242FF
+
+key-hl-color=E0744CFF
+bs-hl-color=A54242FF
+caps-lock-key-hl-color=E0744CFF
+caps-lock-bs-hl-color=A54242FF
+line-uses-inside
+separator-color=00000000
+
+text-color=FFFFFFFF
+text-clear-color=FFFFFFFF
+text-caps-lock-color=FFFFFFFF
+text-ver-color=FFFFFFFF
+text-wrong-color=FFFFFFFF

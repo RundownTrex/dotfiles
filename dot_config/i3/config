@@ -310,6 +310,7 @@ assign [class="com.microsoft.VSCode"] 2
 assign [class="discord"] 4
 assign [class="Dorion"] 4
 assign [class="Spotify"] 5
+assign [class="Limusic-app"] 5
 assign [class="mpv"] 9
 assign [class="Postman"] 8
 assign [class="MongoDB Compass"] 7

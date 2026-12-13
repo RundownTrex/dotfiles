@@ -2,5 +2,5 @@
 
 feh --bg-fill ~/Pictures/Dragonspine.jpg
 
-betterlockscreen -u /home/rundowntrex/Pictures/SteinsGate/Vacant.PNG
+betterlockscreen -u /home/rundowntrex/Pictures/ItemED.jpg
 #betterlockscreen -u ~/Pictures/DrStoneMoon.png

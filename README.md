@@ -1,37 +1,35 @@
-# Dotfiles (chezmoi migration)
+# Dotfiles
 
-This branch contains an experimental migration of my dotfiles setup to use `chezmoi`.
+Personal Linux dotfiles managed with [chezmoi](https://www.chezmoi.io/), covering X11 (`i3`, `polybar`, `dunst`, `betterlockscreen`) and Wayland (`sway`, `hyprland`, `waybar`, `mako`, `swaylock`, `hyprlock`).
 
-Main branch remains the original/manual layout.
+## Managed Files
 
-## Managed files
+- `~/.bashrc`
+- `~/.config/`
+  - **Window managers & compositors:** `sway`, `i3`, `hypr`, `picom.conf`
+  - **Bars & launchers:** `waybar`, `polybar`, `i3blocks`, `rofi`, `wofi`
+  - **Lockscreens, displays & autostart:** `swaylock`, `betterlockscreen`, `kanshi`, `autorandr`, `autostart`
+  - **Notifications & screenshots:** `mako`, `dunst`, `flameshot`
+  - **Shell, terminal & apps:** `fish`, `kitty`, `fastfetch`, `ranger`, `mpv`, `curd`, `gtk-3.0`, `gtk-4.0`, `mimeapps.list`
+- `~/.local/bin/` — personal utility scripts (volume, brightness, screenshots, Bluetooth, power menu, etc.)
 
-- `.bashrc`
-- `~/.config/*`
-  - autorandr
-  - autostart
-  - betterlockscreen
-  - curd
-  - dunst
-  - fastfetch
-  - fish
-  - gtk-3.0
-  - gtk-4.0
-  - hypr
-  - i3
-  - i3blocks
-  - kitty
-  - mpv
-  - polybar
-  - ranger
-  - rofi
-  - waybar
-  - wofi
-- `~/.local/bin`
-  - personal scripts only
+## Restore on a New Machine
 
+Install `chezmoi`, then initialize and apply from `main`:
 
-## Useful commands
+```bash
+chezmoi init https://github.com/RundownTrex/dotfiles.git
+chezmoi diff
+chezmoi apply
+```
+
+Or in a single step:
+
+```bash
+chezmoi init --apply https://github.com/RundownTrex/dotfiles.git
+```
+
+## Useful Commands
 
 Preview changes:
 
@@ -41,34 +39,32 @@ chezmoi status
 chezmoi apply --dry-run
 ```
 
-Apply:
+Apply changes to `$HOME`:
 
 ```bash
 chezmoi apply
 ```
 
-Show managed files:
+List managed files:
 
 ```bash
 chezmoi managed
 ```
 
-Edit a file:
+Edit a managed file:
 
 ```bash
-chezmoi edit ~/.config/fish/config.fish
+chezmoi edit ~/.config/sway/config
 ```
 
-Update source:
+Add or update files from `$HOME`:
 
 ```bash
-chezmoi add ~/.config/fish
+chezmoi add ~/.config/sway
 ```
 
-## Restore on another machine
+Open a shell in the source repository:
 
 ```bash
-chezmoi init --branch chezmoi-migration https://github.com/RundownTrex/dotfiles.git
-chezmoi apply
+chezmoi cd
 ```
-

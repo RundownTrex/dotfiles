@@ -1,0 +1,309 @@
+#######################
+# BASIC SETTINGS
+#######################
+
+# Define mod key (Mod4 = Super/Windows key)
+set $mod Mod4
+
+# Font settings
+font pango:DepartureMono Nerd Font 8.5
+
+# Use Mouse+$mod to drag/resize floating windows
+floating_modifier $mod normal
+tiling_drag enable
+
+
+#######################
+# APPEARANCE
+#######################
+
+# Border settings (default_border applies to both Wayland and XWayland windows)
+default_border pixel 3
+default_floating_border pixel 3
+for_window [class="Yad" title="Calendar"] floating enable, border none
+for_window [app_id="yad" title="Calendar"] floating enable, border none
+
+client.focused #BF5A45 #BF5A45 #ffffff #BF5A45 #BF5A45
+
+# Gaps settings
+gaps inner 5
+
+
+#######################
+# OUTPUT & INPUT
+#######################
+
+# Background/Wallpaper (replaces feh)
+output * bg ~/Pictures/Dragonspine.jpg fill
+
+# Touchpad settings (matches X11 40-libinput.conf tapping behavior)
+input type:touchpad {
+    tap enabled
+}
+
+# Cursor theme (sets Sway, XWayland, XCURSOR_THEME, and XCURSOR_SIZE)
+seat seat0 xcursor_theme nahida 24
+
+
+#######################
+# AUTOSTART APPLICATIONS
+#######################
+
+# Notification daemon: mako is D-Bus activated via mako.service on Wayland
+
+exec_always ~/.config/sway/scripts/launch-kanshi.sh
+
+# System utilities
+exec nm-applet --indicator
+exec copyq
+exec flameshot
+# Note: picom, xplugd/autorandr, and dex are X11-only; Sway handles compositing and display hotplug natively.
+#exec bash ~/.config/i3/start-keyring.sh
+
+# Screen locking & power management (replaces xss-lock + betterlockscreen + xset -dpms)
+# Locks via hyprlock on sleep / loginctl lock-session without auto-blanking the display during idle
+exec_always ~/.config/sway/scripts/launch-swayidle.sh
+
+
+#######################
+# STATUS BAR
+#######################
+
+# Waybar (replaces X11-only polybar)
+exec_always ~/.config/sway/scripts/launch-waybar.sh
+
+
+#######################
+# KEYBINDINGS
+#######################
+
+## System Controls
+
+bindsym $mod+Tab fullscreen disable, focus right, fullscreen enable
+bindsym $mod+Shift+Tab workspace next
+
+# Volume Controls
+bindsym --locked XF86AudioRaiseVolume exec ~/.local/bin/changeVolume +5%
+bindsym --locked XF86AudioLowerVolume exec ~/.local/bin/changeVolume -5%
+bindsym --locked XF86AudioMute exec ~/.local/bin/changeVolume toggle
+
+# Media keys
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+
+# Brightness Controls
+bindsym --locked XF86MonBrightnessUp exec ~/.local/bin/changeBrightness.sh +5%
+bindsym --locked XF86MonBrightnessDown exec ~/.local/bin/changeBrightness.sh 5%-
+bindsym --locked $mod+plus exec ~/.local/bin/changeBrightness.sh +5%
+bindsym --locked $mod+minus exec ~/.local/bin/changeBrightness.sh 5%-
+
+# Night light (redshift is X11-only; install gammastep or wlsunset for Wayland)
+# bindsym $mod+KP_Subtract exec gammastep -O 4500 -b 0.85
+# bindsym $mod+KP_Multiply exec pkill gammastep
+
+# Media Player Controls
+bindsym Ctrl+period exec playerctl next
+bindsym Ctrl+comma exec playerctl previous
+
+## Application Launchers
+bindsym $mod+Shift+Return exec kitty -e ranger
+bindsym $mod+Return exec kitty -e fish
+bindsym $mod+d exec rofi -show drun
+bindsym $mod+c exec copyq toggle
+bindsym $mod+period exec /usr/bin/rofimoji --action copy
+bindsym $mod+Shift+a exec ani-cli --rofi
+bindsym $mod+n exec ronema
+bindsym $mod+Shift+n exec makoctl mode -t do-not-disturb && pkill -RTMIN+8 waybar
+bindsym $mod+Shift+t exec ~/.local/bin/curd -rofi
+bindsym $mod+Shift+f exec rofi -show filebrowser
+
+bindsym XF86Tools exec spotify
+bindsym XF86Mail exec discord
+bindsym XF86Calculator exec rofi -show calc -modi calc -no-show-match -no-sort
+
+## Window Management
+bindsym $mod+Shift+q kill
+# bindsym $mod+Shift+x exec pidof hyprlock || hyprlock
+bindsym $mod+Shift+x exec pidof swaylock-plugin || swaylock-plugin -f
+
+# Focus control
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+a focus parent
+
+# Move focused window
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Layout controls
+bindsym $mod+g split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# Gaps controls
+bindsym $mod+Shift+w gaps outer all set 0
+bindsym $mod+Shift+KP_Add gaps inner all plus 5
+bindsym $mod+Shift+KP_Subtract gaps inner all minus 5
+
+## System Commands
+bindsym $mod+Shift+r reload
+bindsym $mod+Shift+z exec ~/.config/sway/scripts/shutdown_menu.sh
+bindsym $mod+Shift+s exec flameshot gui
+bindsym $mod+b exec ~/.local/bin/rofi-bluetooth.sh
+bindsym $mod+Shift+b exec ~/.config/sway/scripts/changeStuff.sh
+
+## Misc
+bindsym $mod+Shift+c exec ~/.local/bin/jokes.sh
+bindsym $mod+Shift+colon exec ~/.local/bin/qr.sh
+bindsym $mod+Shift+m exec ~/.local/bin/mail-check
+
+#######################
+# WORKSPACES
+#######################
+
+# Define workspace names
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# Switch to workspace (number row)
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# Switch to workspace (keypad - bindcode works regardless of NumLock state)
+bindcode $mod+87 workspace number $ws1
+bindcode $mod+88 workspace number $ws2
+bindcode $mod+89 workspace number $ws3
+bindcode $mod+83 workspace number $ws4
+bindcode $mod+84 workspace number $ws5
+bindcode $mod+85 workspace number $ws6
+bindcode $mod+79 workspace number $ws7
+bindcode $mod+80 workspace number $ws8
+bindcode $mod+81 workspace number $ws9
+bindcode $mod+90 workspace number $ws10
+
+# Move focused container to workspace (number row)
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# Move focused container to workspace (keypad - bindcode avoids Shift+NumLock consuming Shift)
+bindcode $mod+Shift+87 move container to workspace number $ws1
+bindcode $mod+Shift+88 move container to workspace number $ws2
+bindcode $mod+Shift+89 move container to workspace number $ws3
+bindcode $mod+Shift+83 move container to workspace number $ws4
+bindcode $mod+Shift+84 move container to workspace number $ws5
+bindcode $mod+Shift+85 move container to workspace number $ws6
+bindcode $mod+Shift+79 move container to workspace number $ws7
+bindcode $mod+Shift+80 move container to workspace number $ws8
+bindcode $mod+Shift+81 move container to workspace number $ws9
+bindcode $mod+Shift+90 move container to workspace number $ws10
+
+
+#######################
+# WINDOW RULES
+#######################
+
+# Application workspace assignments (both XWayland class and Wayland app_id)
+assign [class="firefox"] 1
+assign [app_id="firefox"] 1
+assign [class="Brave-origin"] 1
+assign [app_id="brave-browser"] 1
+assign [class="Google-chrome"] 1
+assign [app_id="google-chrome"] 1
+assign [class="com.microsoft.VSCode"] 2
+assign [class="Code"] 2
+assign [app_id="code"] 2
+assign [class="jetbrains-idea-ce"] 2
+assign [app_id="jetbrains-idea-ce"] 2
+assign [class="Antigravity"] 2
+assign [app_id="antigravity"] 2
+assign [class="scrcpy"] 3
+assign [app_id="scrcpy"] 3
+assign [class="discord"] 4
+assign [app_id="discord"] 4
+assign [class="Dorion"] 4
+assign [app_id="dorion"] 4
+assign [class="Spotify"] 5
+assign [app_id="spotify"] 5
+assign [class="Limusic-app"] 5
+assign [class="MongoDB Compass"] 7
+assign [class="steam"] 7
+assign [class="heroic"] 7
+assign [app_id="heroic"] 7
+assign [class="Postman"] 8
+assign [class="mpv"] 9
+assign [app_id="mpv"] 9
+
+
+#######################
+# MODES
+#######################
+
+# Resize mode
+mode "resize" {
+    bindsym h resize shrink width 10 px or 10 ppt
+    bindsym j resize grow height 10 px or 10 ppt
+    bindsym k resize shrink height 10 px or 10 ppt
+    bindsym l resize grow width 10 px or 10 ppt
+
+    # Same bindings, but for the arrow keys
+    bindsym Left resize shrink width 10 px or 10 ppt
+    bindsym Down resize grow height 10 px or 10 ppt
+    bindsym Up resize shrink height 10 px or 10 ppt
+    bindsym Right resize grow width 10 px or 10 ppt
+
+    # Back to normal: Enter or Escape or $mod+r
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+
+#######################
+# SYSTEMD / DBUS ENV
+#######################
+
+include /etc/sway/config.d/*
