@@ -61,13 +61,14 @@ for mp in $MPV_PLAYERS; do
     [[ "$base_player" == "$mp" ]] && is_mpv=true && break
 done
 
+title=$(playerctl -p "$active_player" metadata --format "{{ title }}" 2>/dev/null)
 if $is_mpv; then
-    song=$(playerctl -p "$active_player" metadata --format "{{ title }}" 2>/dev/null)
+    artist=""
 else
-    song=$(playerctl -p "$active_player" metadata --format "{{ title }} - {{ artist }}" 2>/dev/null)
+    artist=$(playerctl -p "$active_player" metadata --format "{{ artist }}" 2>/dev/null)
 fi
 
-if [[ -z "$song" || "$song" == " - " ]]; then
+if [[ -z "$title" && -z "$artist" ]]; then
     rm -f "$TEMP_FILE" "$PLAYER_FILE"
     echo '{"text": "", "class": "inactive"}'
     exit 0
@@ -80,16 +81,42 @@ case "$status" in
     *)         status_icon="" ;;
 esac
 
-python3 - "$song" "$active_player" "$status_icon" "$MAX_WIDTH" "$SCROLL_SPEED" "$TEMP_FILE" <<'PY'
+python3 - "$title" "$artist" "$active_player" "$status_icon" "$MAX_WIDTH" "$SCROLL_SPEED" "$TEMP_FILE" "$PLAYER_FILE" <<'PY'
 import html
 import json
 import os
+import re
 import sys
 import unicodedata
 
-song, active_player, status_icon, max_w_str, step_str, temp_file = sys.argv[1:7]
+raw_title, raw_artist, active_player, status_icon, max_w_str, step_str, temp_file, player_file = sys.argv[1:9]
 max_w = int(max_w_str)
 step = int(step_str)
+
+def normalize_line(text: str) -> str:
+    # Collapse line breaks, tabs, and control chars so Waybar/Pango keeps a single line.
+    cleaned = "".join(
+        " " if ch in "\r\n\t\v\f\x85\u2028\u2029" or unicodedata.category(ch) == "Cc" else ch
+        for ch in text
+    )
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+clean_title = normalize_line(raw_title)
+clean_artist = normalize_line(raw_artist)
+
+if clean_title and clean_artist:
+    song = f"{clean_title} - {clean_artist}"
+else:
+    song = clean_title or clean_artist
+
+if not song:
+    for path in (temp_file, player_file):
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+    print(json.dumps({"text": "", "class": "inactive"}))
+    sys.exit(0)
 
 def char_width(ch: str) -> int:
     return 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1

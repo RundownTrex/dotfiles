@@ -1,4 +1,4 @@
-command=exec env MPV_HOME=/home/rundowntrex/.config/swaylock/mpv mpvpaper -o "no-audio loop panscan=1.0 hwdec=auto-safe" ALL /home/rundowntrex/Downloads/nails.mp4
+command=exec env MPV_HOME=/home/rundowntrex/.config/swaylock/mpv mpvpaper -o "no-audio loop panscan=1.0 hwdec=auto-safe" ALL /home/rundowntrex/Videos/miku.mp4
 color=1B1D24
 font=DepartureMono Nerd Font
 font-size=16
